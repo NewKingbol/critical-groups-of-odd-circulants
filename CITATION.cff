@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Lean proofs for Splitting the first moment map on critical groups of odd circulant graphs"
+authors:
+  - given-names: New
+    family-names: Kingbol
+repository-code: "https://github.com/NewKingbol/critical-groups-of-odd-circulants"
+preferred-citation:
+  type: unpublished
+  title: "Splitting the first moment map on critical groups of odd circulant graphs"
+  authors:
+    - given-names: New
+      family-names: Kingbol
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/NewKingbol/critical-groups-of-odd-circulants/blob/main/paper/critical-groups-of-odd-circulants.pdf"

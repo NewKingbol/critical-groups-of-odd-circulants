@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[inner=30mm,outer=30mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,booktabs,tikz}
+\usepackage[hidelinks,pdfauthor={New Kingbol},pdftitle={Splitting the first moment map on critical groups of odd circulant graphs}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\textsc{New Kingbol}}
+\fancyhead[CO]{\small\textsc{Critical groups of odd circulants}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\linespread{1.045}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\head}[1]{\par\medskip\begin{center}\normalsize\bfseries #1\end{center}\nobreak}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\CT}{CT}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Splitting the first moment map on critical groups\\[3pt]
+of odd circulant graphs\par}
+\vspace{9pt}
+{\large\textsc{New Kingbol}\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item\small\noindent\textbf{Abstract.}\enspace
+For a connected circulant graph of odd order $n$, the first moment of
+a divisor gives a cyclic quotient of its critical group. We determine
+when the quotient splits for squarefree orders, for squares of primes,
+and for every graph of degree at most twice the least prime divisor of
+$n$. This degree bound is sharp for every odd composite order.
+For arbitrary odd orders we give an integral ideal membership test.
+Its local obstructions follow from the orders of vanishing of the
+Laplacian polynomial at $1$ in positive characteristic.
+\end{list}
+
+\head{1. The degree threshold}
+Let $n=2m+1\ge3$ and $S\subseteq\{1,\ldots,m\}$. Write $G=C_n(S)$
+for the simple graph on $\ZZ/n\ZZ$ with neighbours $i\pm s$ of $i$
+for $s\in S$. Assume $\gcd(n,S)=1$, so that $G$ is connected.
+Its critical group $K(G)$ is the group of integral divisors
+$d=(d_i)$ of degree zero, modulo the columns of the Laplacian.
+The first moment
+\begin{equation}\label{eq:moment}
+ \mu:K(G)\longrightarrow\ZZ/n\ZZ,\qquad
+ [d]\longmapsto \sum_{i=0}^{n-1}i d_i\pmod n
+\end{equation}
+is well defined by the pairing of opposite jumps. It is onto since
+$e_1-e_0$ has moment one. We ask whether $\mu$ has an additive section,
+or equivalently whether moment one has a representative of order $n$.
+
+For each prime $p\mid n$ and $1\le a\le(p-1)/2$ put
+\[
+ N_p(a)=\#\{s\in S:s\equiv a\text{ or }-a\pmod p\}.
+\]
+At a prime $p$ we consider the condition
+\begin{equation}\label{eq:test}
+ \text{there is an }a\text{ with }1\le a\le (p-1)/2
+ \text{ and }p\nmid N_p(a).
+\end{equation}
+
+\begin{thm}\label{thm:degree}
+Let $p$ be the least prime divisor of $n$.
+If $|S|<p$, then $\mu$ splits. If $|S|=p$, it splits precisely when
+\eqref{eq:test} holds at $p$. Thus at degree $2p$ the only obstruction
+is that all jumps belong to a single nonzero pair of classes modulo $p$.
+
+For every odd composite $n$ there is a connected simple circulant
+of degree $2p$ for which $\mu$ does not split.
+\end{thm}
+
+The problem involves the map as well as the order of the group.
+In particular, the familiar divisibility of $|K(G)|$ by $n$ alone
+does not decide whether one can lift the generator with its order intact.
+
+\newpage
+\begin{thm}\label{thm:classification}
+If \eqref{eq:test} holds at every prime dividing $n$, then $\mu$
+splits. For squarefree $n$ the converse holds. For $n=p^2$ with $p$
+prime, $\mu$ splits precisely when \eqref{eq:test} holds at $p$ or
+$G$ is the complete graph.
+\end{thm}
+
+The graph $C_n(\{1,2\})$, for $n$ odd and $n\ge5$, illustrates the
+first assertion of Theorem~\ref{thm:degree}. Splitting holds even at
+orders for which the order of the kernel shares a prime factor with $n$.
+The first possible obstruction for $3\mid n$ occurs with three jumps.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92,font=\small]
+\foreach \offset/\steps/\lab in {0/{1,2,3}/{1,2,3},7/{1,2,4}/{1,2,4}}{
+ \begin{scope}[xshift=\offset cm]
+ \foreach \i in {0,...,8}{
+  \coordinate (v\i) at ({90-40*\i}:1.58);
+ }
+ \foreach \i in {0,...,8}{
+  \foreach \s in \steps {
+   \pgfmathtruncatemacro{\j}{mod(\i+\s,9)}
+   \draw[black!48, thin] (v\i)--(v\j);
+  }
+ }
+ \foreach \s in \steps {
+   \pgfmathtruncatemacro{\j}{9-\s}
+   \draw[black,line width=.8pt] (v0)--(v\s) (v0)--(v\j);
+ }
+ \foreach \i in {0,...,8}{
+   \fill (v\i) circle (1.6pt);
+   \node at ({90-40*\i}:1.91) {$\i$};
+ }
+ \node at (0,-2.38) {$S=\{\lab\}$};
+ \end{scope}
+}
+\end{tikzpicture}\\[3pt]
+\begin{minipage}{0.93\linewidth}\small
+\textsc{Figure 1.} Two graphs of order nine and degree six. The edges
+at zero are emphasized. On the left $N_3(1)=2$ and the quotient splits.
+On the right $N_3(1)=3$ and it does not.
+\end{minipage}
+\end{center}
+
+\medskip
+Glass and Merino \cite[Theorem~1.3 and \S6.1]{gm} obtained a cyclic
+quotient of order $n$ from a dihedral action. Here only the identity can fix an edge
+pointwise, and the dihedral quotient is a single vertex.
+The two reflection pullbacks have zero moment. Indeed, reflection
+$i\mapsto c-i$ negates the moment of a degree-zero divisor and $2$
+is a unit modulo $n$. The rotation quotient has a single vertex.
+Their index formula therefore identifies the subgroup of pullbacks
+with $\ker\mu$. The question here is when this particular extension
+splits. We give an independent description of the map, including a
+criterion for a section, in Section~2.
+
+Polynomial presentations and paired factors of circulant Jacobians
+have been studied by Mednykh and Mednykh \cite{mm,plans}.
+The change of variable $Y=X+X^{-1}$ used below retains the integral
+extension class. Sections~3 and~4 give sufficient and necessary local
+conditions. Section~5 treats the boundary cases of the two theorems.
+
+\newpage
+\head{2. An integral criterion}
+Define $C_0=2$, $C_1=Y$, $C_{i+1}=YC_i-C_{i-1}$ for $i\ge1$.
+Then $C_i(X+X^{-1})=X^i+X^{-i}$. With $z=Y-2$ put
+\begin{equation}\label{eq:data}
+ T=1+\sum_{i=1}^{m}C_i=n+zD,\qquad
+ \sum_{s\in S}(C_s-2)=zR,\qquad A=\ZZ[Y]/(T).
+\end{equation}
+Both $D$ and $R$ are integral since $C_i(2)=2$.
+We use the negative of the usual Laplacian polynomial,
+\[
+ L(X)=\sum_{s\in S}(X^s+X^{-s}-2)=zR(Y).
+\]
+Thus $L$ generates the same ideal as the Laplacian.
+
+\begin{prop}\label{prop:integral}
+Write $C=A/(R)$ and $B=A/(zR)$. There is an isomorphism
+$K(G)\simeq C\oplus B$ under which $\mu$ is evaluation of the second
+component at $2$ modulo $n$. In particular
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow C\oplus C
+ \xrightarrow{(a,b)\mapsto(a,zb)} C\oplus B
+ \xrightarrow{\ \mu\ } \ZZ/n\ZZ\longrightarrow0
+\end{equation}
+is exact. The map $\mu$ has an additive section if and only if
+\begin{equation}\label{eq:criterion}
+ D\in(n,R)A,\qquad\text{equivalently}\qquad D\in(n,R,T)\ZZ[Y].
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Represent divisors by $\sum_i d_i X^i$ in
+$\ZZ[X,X^{-1}]/(X^n-1)$. Set $V=X-1$. The Laurent ring before
+quotienting is free over $\ZZ[Y]$ on $1,V$. Indeed
+$V^2=z(1+V)$ and $X^{-1}=Y-X$ give generation, and applying
+$X\mapsto X^{-1}$ to a relation gives independence.
+As $X^n-1=X^m VT$, the relation module is generated by $VT,V^2T$,
+or by $VT,zT$. Imposing $L=zR$ now gives the full Laplacian cokernel
+\[
+ \ZZ[Y]/(zT,zR)\ \oplus\ V\,\ZZ[Y]/(T,zR).
+\]
+Evaluation at $X=1$ gives the degree. The degree-zero part of the first
+summand is $z\,\ZZ[Y]/z(T,R)$, identified by cancellation with $C$.
+Differentiation at $X=1$ modulo $n$ gives \eqref{eq:moment}. Since
+$Y'(1)=0$ and $V'(1)=1$, this is the asserted projection.
+
+Multiplication by $z$ is injective in $A$. In fact $zf=Tg$ implies
+$n g(2)=0$, so $g$ is divisible by $z$ and $f$ by $T$.
+Since $A/(z)=\ZZ/n\ZZ$, this proves exactness.
+A section exists precisely when some $1+zh$ in $B$ is killed by $n$.
+In $A$ one has $n(1+zh)=z(nh-D)$. Cancelling $z$ proves
+\eqref{eq:criterion}.
+\end{proof}
+
+In particular, $|K(G)|=n|C|^2$. The obstruction to splitting is the
+specific class of $D$ in $C/nC$.
+
+\newpage
+\head{3. The local sufficient condition}
+Fix $p^e\Vert n$. The $p$-part of \eqref{eq:criterion} is the vanishing
+of $D$ in $\ZZ[Y]/(p^e,R,T)$. We may test this after localization at
+$(p,z)$, since $zD=T-n$ vanishes in the quotient. Indeed if $D$ were
+nonzero, its annihilator would lie in a maximal ideal containing both
+$p$ and $z$. The Chinese remainder theorem combines the local tests.
+
+Write $\operatorname{ord}_u$ for order at $u=0$ over $\FF_p$, allowing
+infinite order for the zero series. Put
+\[
+ a=\operatorname{ord}_u\bigl(L(1+u)\bmod p\bigr),\qquad
+ g=\operatorname{ord}_z\bigl(R(2+z)\bmod p\bigr).
+\]
+Since $z=u^2/(1+u)$, we have $a=2+2g$. In
+$\FF_p[X]/(X^p-1)$, the coefficients of $X^b$ and $X^{p-b}$ in $L$
+are both $N_p(b)$ modulo $p$ for $1\le b\le(p-1)/2$. The constant
+coefficient is determined by $L(1)=0$. As $X^p-1=(X-1)^p$, this gives
+\begin{equation}\label{eq:low}
+ \exists b:\ p\nmid N_p(b)\quad\Longleftrightarrow\quad a<p
+ \quad\Longleftrightarrow\quad g\le (p-3)/2 .
+\end{equation}
+
+\begin{lem}\label{lem:coeff}
+For $1\le j\le m$ the coefficient of $z^{j-1}$ in $D(2+z)$ is
+\[
+ \frac{n}{2j+1}\binom{m+j}{2j}.
+\]
+\end{lem}
+\begin{proof}
+Summing the recurrence for $C_i$ gives
+\[
+ \sum_{k\ge0}\left(1+\sum_{i=1}^k C_i(2+z)\right)t^k
+ =\frac{1+t}{(1-t)^2-zt}
+ =\sum_{j\ge0}\frac{(1+t)t^j z^j}{(1-t)^{2j+2}}.
+\]
+The coefficient of $t^mz^j$ is
+$\binom{m+j+1}{2j+1}+\binom{m+j}{2j+1}$, giving the formula.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:classification}]
+Assume \eqref{eq:test}. In the local quotient above $R=0$ implies
+$z^g\in(p)$, since modulo $p$ the factor of $z^g$ in $R$ is a unit.
+For $g=0$ the quotient is zero. Otherwise put $v=v_p(2j+1)$.
+When $v>0$ we have
+\[
+ j-1\ge (p^v-3)/2\ge v(p-3)/2\ge vg,
+\]
+using $p^v\ge1+v(p-1)$. Thus $z^{j-1}\in(p^v)$, also for $v=0$.
+The coefficient in Lemma~\ref{lem:coeff} has valuation at least
+$e-v$. Each term vanishes modulo $p^e$, proving the claim.
+\end{proof}
+
+If $|S|$ is smaller than the least prime divisor of $n$, connectivity
+ensures that some $N_p(b)$ lies strictly between zero and $p$ at every
+$p\mid n$. This proves the strict inequality case of
+Theorem~\ref{thm:degree}.
+
+\newpage
+\head{4. Necessary conditions at a prime power}
+Continue to write $p^e\Vert n$. Set $q=p^e$ and
+$\Sigma_n(X)=1+X+\cdots+X^{n-1}=X^m T(Y)$.
+A section forces the existence of $H\in\ZZ_p[[u]]$ with
+\begin{equation}\label{eq:formal}
+ \Sigma_n(1+u)\equiv L(1+u)H(u)\pmod{p^e}.
+\end{equation}
+Indeed \eqref{eq:criterion} gives $D=nB_1+RB_2+TB_3$. Multiply by $z$
+and use $T=n+zD$. After setting $X=1+u$, the factor $1-zB_3$ has
+constant term one and can be inverted. Here $\ZZ_p$ denotes the ring
+of $p$-adic integers.
+
+\begin{lem}\label{lem:gap}
+If $\mu$ splits then $a\le q-1$ and, for each $2\le j\le e$,
+\begin{equation}\label{eq:gap}
+ a\notin [p^{j-1},(p-1)p^{j-1}].
+\end{equation}
+\end{lem}
+\begin{proof}
+Modulo $p$, the order of $\Sigma_n(1+u)$ is $q-1$ since
+$(1+u)^n-1=(1+u^q)^{n/q}-1$. Reduction of
+\eqref{eq:formal} gives the first bound.
+
+For a positive irrational number $w$ give a nonzero term $b_i u^i$
+weight $v_p(b_i)+wi$. Each nonzero integral series has a unique
+term of least weight, since $v_p(b_i)\ge0$ and $wi$ tends to infinity.
+In a product the least weights add and the
+corresponding degrees add, since the product of the two least terms
+is the unique contribution of that weight. Congruence modulo $p^e$
+preserves the least weight and its degree if the weight is below $e$.
+
+Put $\phi_i=(p-1)p^{i-1}$. Factor $\Sigma_n(1+u)$ as a unit times
+\[
+ \prod_{i=1}^e \Phi_{p^i}(1+u),\qquad
+ \Phi_{p^i}(1+u)=\sum_{b=0}^{p-1}(1+u)^{bp^{i-1}} .
+\]
+The unit is $\Sigma_{n/q}((1+u)^q)$. Each displayed factor is monic
+of degree $\phi_i$, has constant term $p$ and reduces to $u^{\phi_i}$
+modulo $p$. Choose $w$ just above $1/\phi_j$ and below $1/\phi_{j-1}$.
+The least term of the product then has degree
+$\sum_{i<j}\phi_i=p^{j-1}-1$ and weight
+$\sum_i\min(1,w\phi_i)<e$.
+
+Suppose $p^{j-1}\le a\le\phi_j$. At $w=1/\phi_j$ the degree-$a$
+term of $L(1+u)$ has weight at most one. All nonzero lower terms have
+weight at least $1+2w$, since $L$ vanishes to order at least two over
+$\ZZ$. Higher terms have strictly larger weight than $wa$.
+Thus for our irrational $w$ sufficiently close to $1/\phi_j$ the
+least term still has degree $a$. The right side of \eqref{eq:formal}
+has least degree at that weight at least $a$, a contradiction.
+\end{proof}
+
+For $e=1$ the first bound is $a<p$, proving the converse in
+Theorem~\ref{thm:classification} at squarefree orders.
+
+\newpage
+\head{5. The boundary cases}
+\begin{proof}[Proof of Theorem~\ref{thm:degree} at degree $2p$]
+Let $p^e\Vert n$ and $q=p^e$. Condition \eqref{eq:test} holds automatically at every prime divisor
+larger than $p$. If it fails at $p$, connectivity and $|S|=p$ imply
+that, after changing individual signs, the $p$ jumps are congruent
+modulo $p$ to a common $b$ with $p\nmid b$.
+
+If all signed jumps are also congruent modulo $q=p^e$, reduction in
+$\FF_p[X]/(X^q-1)$ gives $L=0$, contradicting $a\le q-1$.
+Otherwise let $j\ge2$ be the first level at which they differ modulo
+$p^j$. Put $h=p^{j-1}$ and choose an integer $b$ representing their
+common class modulo $h$. Write the jumps modulo $p^j$ as
+$b+k_i h$, $0\le k_i<p$. In $\FF_p[t]$ the polynomial
+\[
+ B(t)=\sum_{i=1}^p (1+t)^{k_i}
+\]
+has zero constant coefficient and is nonzero. Indeed the polynomials
+$(1+t)^k$, $0\le k<p$, form a basis and the $k_i$ are not all equal.
+Let its first nonzero term be $c t^l$, $1\le l\le p-1$.
+In $\FF_p[[u]]$ modulo $u^{ph}$ we get
+\[
+ L(1+u)\equiv
+ (1+u)^b B(u^h)+(1+u)^{-b} B((1+u^h)^{-1}-1).
+\]
+Up to terms of degree at least $(l+1)h$, this is
+$c u^{lh}((1+u)^b+(-1)^l(1+u)^{-b})$.
+For even $l$ the parenthesis starts with $2$, and for odd $l$
+with $2bu$. Thus $a=lh$ or $lh+1$, respectively. In the latter
+case $l\le p-2$. Both answers lie in the forbidden interval
+\eqref{eq:gap}.
+
+Finally for composite $n$ one has $n\ge p^2$. Take the signed jumps
+$1+kp$ for $0\le k<p$. They are distinct modulo $n$, no two are
+opposites modulo $p$, and the graph contains the unit jump. Replacing
+each by its representative up to sign gives the asserted examples.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification} for $n=p^2$]
+Suppose \eqref{eq:test} fails and $\mu$ splits.
+Then $a\ge p$, and Lemma~\ref{lem:gap} gives $a>p^2-p$.
+In $\FF_p[X]/(X^{p^2}-1)$ the polynomial $L$ is therefore divisible by
+\[
+ (X-1)^{p^2-p}=\sum_{j=0}^{p-1}X^{jp}.
+\]
+Its coefficients are constant on each class modulo $p$ since multiplying
+this sum by $X^p$ fixes it. Write $L$ as the displayed sum times
+$\sum_{i=0}^{p-1} c_i X^i$. Each class contains a nonzero vertex, so by
+simplicity each $c_i$ is zero or one. The strict inequality for $a$
+gives $\sum_i c_i=0$ in $\FF_p$. Connectivity excludes the zero list.
+Thus every $c_i=1$ and the graph is complete. Conversely for the
+complete graph $zR=T-n$, so $R=D$ and \eqref{eq:criterion} holds.
+\end{proof}
+
+\newpage
+\head{6. Computing the obstruction}
+The criterion also yields a finite test for unrestricted degree.
+All computations may be made in the basis $1,Y,\ldots,Y^{m-1}$ of $A$.
+Let $M_R$ represent multiplication by $R$ in that basis and let $d$
+be the coordinate vector of $D$. A section exists precisely when there is a vector $v$ satisfying
+\begin{equation}\label{eq:solve}
+ M_R v\equiv d\pmod n .
+\end{equation}
+If $U M_R W=\operatorname{diag}(s_i)$ is an integral Smith reduction,
+the separate tests are $\gcd(s_i,n)\mid (Ud)_i$. A solution $v$ gives
+$h=(D-Rv)/n$ in $A$, where $v$ is identified with its polynomial.
+Then $(0,1+zh)$ in \eqref{eq:exact} is the required lift. This uses
+one system of size $(n-1)/2$ and returns a section whenever one exists.
+
+For instance, consider $S=\{1,2\}$, so $R=Y+3$. Then
+$C\simeq\ZZ/T(-3)\ZZ$ and \eqref{eq:criterion} reads
+$\gcd(n,T(-3))\mid D(-3)$. Theorem~\ref{thm:degree} gives this
+divisibility simultaneously for all odd $n\ge5$. Hence
+\[
+ K(C_n(\{1,2\}))\simeq
+ (\ZZ/T(-3)\ZZ)^2\oplus\ZZ/n\ZZ.
+\]
+In particular the prime $5$ causes no exception when $5\mid n$,
+although $T(-3)\equiv T(2)=n\pmod5$.
+The square of a cycle has also been studied directly by Hou, Woo
+and Chen \cite{hou}, Glass and Merino \cite[\S6.1]{gm}, and Merino
+and Pacheco \cite{mp}.
+
+\medskip
+{\small\noindent\textbf{Formal verification.}
+The companion Lean file proves the algebraic section criterion in
+Proposition~\ref{prop:integral} for arbitrary integral polynomials
+$D,R$ and $n\ge1$, starting from the relation $n+(Y-2)D$.
+The identification of the graph group and the degree and prime-power
+arguments are proved in the text.\par}
+\smallskip
+{\small\noindent\textbf{AI assistance.}
+OpenAI Codex (model \texttt{gpt-6.3-astra}) assisted with the proofs,
+the manuscript and the Lean formalization.\par}
+
+\begin{thebibliography}{5}
+\small
+\bibitem{gm}
+D. B. Glass and C. Merino,
+\href{https://doi.org/10.1016/j.ejc.2013.12.005}{Critical groups of graphs with dihedral actions},
+\textit{European J. Combin.} \textbf{39} (2014), 95--112.
+\bibitem{hou}
+Y. Hou, C. Woo and P. Chen,
+\href{https://doi.org/10.1016/j.laa.2006.02.022}{On the sandpile group of the square cycle $C_n^2$},
+\textit{Linear Algebra Appl.} \textbf{418} (2006), 457--467.
+\bibitem{mm}
+A. D. Mednykh and I. A. Mednykh,
+\href{https://doi.org/10.1134/S106456241604027X}{On the structure of the Jacobian group for circulant graphs},
+\textit{Dokl. Math.} \textbf{94} (2016), 445--449.
+\bibitem{plans}
+A. D. Mednykh and I. A. Mednykh,
+\href{https://doi.org/10.1134/S1064562421030121}{Plans' periodicity theorem for Jacobian of circulant graphs},
+\textit{Dokl. Math.} \textbf{103} (2021), 139--142.
+\bibitem{mp}
+C. Merino and J. Pacheco,
+\href{https://doi.org/10.1016/j.laa.2026.12.002}{On the critical group of theta graphs and the circulant graph $C_n(1,2)$},
+\textit{Linear Algebra Appl.} \textbf{757} (2027), 604--630.
+\end{thebibliography}
+\end{document}
